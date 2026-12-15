@@ -11,16 +11,10 @@ jobs:
     
     steps:
     - uses: actions/checkout@v4
-    
-    - name: Setup NDK
-      run: |
-        wget -q https://google.com
-        unzip -q android-ndk-r25b-linux.zip
-        echo "NDK=$(pwd)/android-ndk-r25b" >> $GITHUB_ENV
         
     - name: Build
       run: |
-        $NDK/ndk-build NDK_PROJECT_PATH=. APP_ABI=all
+        $ANDROID_NDK_LATEST_HOME/ndk-build NDK_PROJECT_PATH=. APP_ABI=all
         
     - name: Copy output
       run: |
